@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark"><title>Turnos DCOOP Notas</title>
+<style>
+:root{--bg:#eef1f4;--surface:#fff;--surface2:#f4f6f8;--ink:#16202a;--muted:#5d6b78;--line:#d9e0e7;--accent:#0b5f8a;--M:#fbeecd;--Mi:#7a5200;--T:#e7f0d8;--Ti:#3c5c1a;--N:#d9ecf7;--Ni:#084d75;--D:#e8edf1;--Di:#4c5a66;--F:#f9dedd;--Fi:#8c1d21;--X:#efe3c2;--Xi:#5f470d;--red:#c1272d}
+@media(prefers-color-scheme:dark){:root{--bg:#0d141b;--surface:#16212c;--surface2:#1b2835;--ink:#edf3f8;--muted:#9db0c0;--line:#2a3a49;--accent:#4db3e8;--M:#3d2f0d;--Mi:#f6cf7d;--T:#263a14;--Ti:#bfe09a;--N:#0e3550;--Ni:#a5d8f5;--D:#24313e;--Di:#b8c6d2;--F:#47201f;--Fi:#f6b3b1;--X:#3d3312;--Xi:#ecd28f}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,Segoe UI,sans-serif}
+.wrap{max-width:980px;margin:auto;padding:14px 14px 40px}h1{font-size:28px;margin:4px 0}h2{font-size:20px;margin:26px 0 10px}h3{margin:0 0 8px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:0 8px 24px rgb(0 0 0/.06);margin:12px 0}
+.muted{color:var(--muted)}.small{font-size:13px}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.grow{flex:1}
+button,input,textarea,select{font:inherit;color:var(--ink)}button{cursor:pointer}
+.btn{background:var(--accent);color:#fff;border:0;border-radius:12px;padding:11px 16px;font-weight:700}.btn.sec{background:var(--surface2);color:var(--ink);border:1px solid var(--line)}.btn.danger{background:var(--red)}
+input,textarea,select{width:100%;background:var(--surface2);border:1px solid var(--line);border-radius:12px;padding:11px;margin:5px 0 12px}textarea{min-height:120px;white-space:pre-wrap}
+label{font-weight:650;font-size:14px}.tabs{display:flex;gap:7px;overflow:auto;padding:4px 0 10px}.tab{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:9px 15px;font-weight:750;white-space:nowrap}.tab.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.big{font-size:44px;font-weight:850;line-height:1}.pill{display:inline-block;padding:5px 10px;border-radius:999px;background:var(--surface2);font-weight:750;font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}.stat{background:var(--surface2);border-radius:14px;padding:13px}.stat .num{font-size:25px;font-weight:850}.stat .lab{color:var(--muted);font-size:13px}
+button.stat{border:1px solid var(--line);text-align:left;width:100%}.nightbox{margin-top:12px;background:var(--surface2);border:1px solid var(--line);border-radius:14px;padding:13px}.nightbox input{margin-bottom:8px}
+.crew{list-style:none;padding:0;margin:8px 0}.crew li{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-top:1px solid var(--line)}.crew .rol{color:var(--muted)}.tag{background:var(--accent);color:#fff;border-radius:999px;padding:1px 7px;margin-left:6px;font-size:12px}
+.ndays{display:grid;grid-template-columns:repeat(auto-fit,minmax(62px,1fr));gap:8px}.nday,.cell{border:1px solid var(--line);border-radius:13px;padding:9px 4px;text-align:center;background:var(--surface)}
+[data-s=M]{background:var(--M);color:var(--Mi)}[data-s=T]{background:var(--T);color:var(--Ti)}[data-s=N]{background:var(--N);color:var(--Ni)}[data-s=D]{background:var(--D);color:var(--Di)}[data-s=F]{background:var(--F);color:var(--Fi)}[data-s=X]{background:var(--X);color:var(--Xi)}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}.cell{min-height:58px;position:relative}.cell .n{font-size:18px;font-weight:800;display:block}.cell .s{font-size:11px;font-weight:750}.cell.sel{outline:3px solid var(--accent)}.cell.hoy{box-shadow:inset 0 0 0 2px currentColor}.dot{position:absolute;top:6px;right:7px;width:9px;height:9px;border-radius:50%;background:var(--red)}.mark{position:absolute;left:6px;top:5px;font-size:12px}
+.note{white-space:pre-wrap;line-height:1.45}.note b{display:block;margin-top:12px}.hidden{display:none!important}.status{font-weight:750}.ok{color:#2e7d32}.warn{color:#b26a00}
+table{width:100%;border-collapse:collapse}td,th{padding:8px;border-top:1px solid var(--line);text-align:left}.right{text-align:right}
+details summary{cursor:pointer}.relevos{display:grid;grid-template-columns:1fr 1fr;gap:10px}.relevo{background:var(--surface2);border-radius:13px;padding:11px}
+@media(max-width:560px){.big{font-size:36px}.cell{min-height:52px;padding:7px 2px}.relevos{grid-template-columns:1fr}}
+</style></head><body><main class="wrap">
+<div class="row"><div class="grow"><h1>Turnos DCOOP Notas</h1><div class="muted">Versión para compañeros · 19 de diciembre de 2026</div></div><div id="localStatus" class="status ok">Guardado en este móvil</div></div>
+<section class="card"><details><summary><b>Cómo guardarla en tu móvil</b></summary>
+<ol class="small">
+<li>Abre el enlace en <b>Safari</b> (iPhone) o <b>Chrome</b> (Android). No hace falta guardar ningún archivo.</li>
+<li>Elige tu pestaña de equipo (E1–E5). Se recuerda para la próxima vez.</li>
+<li>En Safari: Compartir → Añadir a pantalla de inicio. En Chrome: ⋮ → Añadir a pantalla de inicio.</li>
+</ol>
+<p class="small muted">Tus notas, cambios, vacaciones, baja y tu tarifa de nocturnidad se guardan solo en este móvil y en este navegador. No se comparten con nadie. Si borras los datos del navegador, se pierden. Ábrela siempre desde el mismo sitio para que se conserve lo guardado.</p>
+</details></section>
+
+<div id="app">
+<nav class="tabs" id="tabs"></nav>
+<section class="card" id="today"></section>
+<h2 id="monthNotesTitle">Notas guardadas</h2>
+<section class="card" id="monthNotes"></section>
+<p class="small muted" style="margin-top:-4px">Aquí se ven las notas guardadas del equipo y mes elegidos. Para escribir o editar una, baja al calendario, toca el día y guárdala en el editor de abajo: aparecerá aquí arriba.</p>
+<h2>Hoy en planta</h2><section id="planta" class="grid"></section>
+<h2>Próximos 14 días</h2><section id="next14" class="ndays"></section>
+
+<div class="row"><h2 class="grow" id="calTitle"></h2><button class="btn sec" id="prevM">‹</button><button class="btn sec" id="todayBtn">Hoy</button><button class="btn sec" id="nextM">›</button></div>
+<section class="card"><div class="cal" id="grid"></div>
+<p class="small muted">Mañana · Tarde · Noche · Descanso · Festivo · Sin turno. Punto rojo: hay nota en esta pestaña. ⇄: cambio/vacaciones/baja guardado en esta pestaña.</p></section>
+
+<section class="card" id="detail"></section>
+
+<h2>Horas del mes</h2><section class="card" id="hours"></section>
+<h2>Horas de todos los meses</h2><section class="card" id="allHours"></section>
+
+<h2>Cambios y vacaciones</h2><section class="card">
+<p class="muted small">Se guarda en la pestaña de equipo que tengas elegida. Para vacaciones o baja de varios días. Los cambios de un día se marcan tocando ese día en el calendario.</p>
+<div class="grid"><div><label>Desde</label><input type="date" id="rangeFrom"></div><div><label>Hasta</label><input type="date" id="rangeTo"></div>
+<div><label>Tipo</label><select id="rangeType"><option value="vacaciones">Vacaciones</option><option value="baja">Baja</option></select></div></div>
+<button class="btn" id="saveRange">Guardar periodo</button><div id="overrides"></div></section>
+
+</div></main>
+<script>
+"use strict";
+const CYCLE="MMTTNNN"+"DD"+"MMTTTNN"+"DD"+"MMMTTNN"+"DDDDDDDDDD",ANCHOR=Date.UTC(2026,9,5),DAY=86400000;
+const ROLES=["Coordinador","Partidora","Producto final","Reprocesos","Laboratorio","Mantenimiento"];
+const eq=(id,offset,n)=>({id,offset,mant:n[5],miembros:n.map((nom,i)=>({rol:ROLES[i],nom})).filter(m=>m.nom)});
+const TEAMS=[eq("E1",14,["Diego Villalba","José Antonio Marín","Paco Gomariz","Carlos Milani","Nicolás Cánovas","Miguel Ángel Madrid"]),
+eq("E2",21,["Fernando Hermoso","Andrés Vargas","Mostafa Charcahoui","Isidro Parra","Ainoa Alcaide","Jacobo Maestre"]),
+eq("E3",28,["Rafa Polo","Rafa Urbano","Ismael Morillo","Rosendo Garrido","María José Delgado","Alejandro Espínola"]),
+eq("E4",0,["Paco Martínez","Marcos Ortiz","Carlos Otero","","Ángela Cobacho","Rafael"]),
+eq("E5",7,["David Polo","Sergio Martínez","David Fernández","Moisés Moreno","Alicia Moreno","Rafa Luque"])];
+const FEST={"2026-09-08":"Virgen de la Fuensanta (Córdoba)","2026-10-12":"Fiesta Nacional","2026-10-24":"San Rafael (Córdoba)","2026-11-02":"Todos los Santos","2026-12-07":"Día de la Constitución","2026-12-08":"Inmaculada Concepción","2026-12-25":"Navidad","2027-01-01":"Año Nuevo","2027-01-06":"Reyes","2027-03-01":"Día de Andalucía","2027-03-25":"Jueves Santo","2027-03-26":"Viernes Santo","2027-05-01":"Día del Trabajo","2027-08-16":"Asunción de la Virgen"};
+const MARK={"2026-12-24":1,"2026-12-31":1,"2027-05-27":1,"2027-05-28":1};
+const LABEL={M:"Mañana",T:"Tarde",N:"Noche",D:"Descanso",F:"Festivo",X:"Sin turno"},SHORT={M:"MAÑ",T:"TAR",N:"NOC",D:"DESC",F:"FEST",X:"—"};
+const $=id=>document.getElementById(id),esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const key=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const parseKey=k=>{let[a,b,c]=k.split("-").map(Number);return new Date(a,b-1,c)};
+const addDays=(d,n)=>{let x=new Date(d.getFullYear(),d.getMonth(),d.getDate());x.setDate(x.getDate()+n);return x};
+const fmt=d=>d.toLocaleDateString("es-ES",{weekday:"long",day:"numeric",month:"long"});
+const fmtS=d=>d.toLocaleDateString("es-ES",{weekday:"short",day:"numeric",month:"short"}).replace(/\./g,"");
+let today=new Date();today=new Date(today.getFullYear(),today.getMonth(),today.getDate());
+let tab="E4";try{let t=localStorage.getItem("tdcoop_comp_tab");if(["E1","E2","E3","E4","E5","MANT"].includes(t))tab=t}catch(e){}
+let viewY=today.getFullYear(),viewM=today.getMonth(),sel=new Date(today),nightShown=false,nightRate="";
+try{nightRate=localStorage.getItem("tdcoop_comp_night_rate")||""}catch(e){}
+let data={notes:{E1:{},E2:{},E3:{},E4:{},E5:{}},overrides:{E1:{},E2:{},E3:{},E4:{},E5:{}}};
+try{let c=JSON.parse(localStorage.getItem("tdcoop_companeros_v1")||"null");if(c)data=normalize(c)}catch(e){}
+function normalize(d){d=d||{};d.notes=d.notes||{};d.overrides=d.overrides||{};for(let t of TEAMS){d.notes[t.id]=d.notes[t.id]||{};d.overrides[t.id]=d.overrides[t.id]||{}}return d}
+function save(){try{localStorage.setItem("tdcoop_companeros_v1",JSON.stringify(data));$("localStatus").textContent="Guardado en este móvil ✓";$("localStatus").className="status ok"}catch(e){$("localStatus").textContent="No se pudo guardar en este navegador";$("localStatus").className="status warn"}}
+function changed(){save();render()}
+function baseShift(d,team){let k=key(d);if(FEST[k])return"F";if(MARK[k])return"X";let i=Math.round((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())-ANCHOR)/DAY)+team.offset;return CYCLE[((i%35)+35)%35]}
+function shiftOf(d,team){let o=data.overrides[team.id][key(d)];if(o)return o.shift||"D";return baseShift(d,team)}
+function teamOn(d,s){return TEAMS.find(t=>baseShift(d,t)===s)||null}
+function crew(t,onlyMant){let ms=onlyMant?t.miembros.filter(m=>m.rol==="Mantenimiento"):t.miembros;return '<ul class="crew">'+ms.map(m=>'<li><span class="rol">'+esc(m.rol)+'</span><span>'+esc(m.nom)+'</span></li>').join("")+"</ul>"}
+function relevos(d,team){let s=shiftOf(d,team);if(!"MTN".includes(s))return"";let prev={M:"N",T:"M",N:"T"}[s],next={M:"T",T:"N",N:"M"}[s];
+ let pt=teamOn(s==="M"?addDays(d,-1):d,prev),nt=teamOn(s==="N"?addDays(d,1):d,next);
+ let box=(k,t,sh)=>'<div class="relevo"><div class="muted small">'+k+'</div><b>'+(t?esc(t.mant)+" · "+t.id+" · "+LABEL[sh].toLowerCase():"—")+"</b></div>";
+ return '<div class="relevos">'+box("Relevas a",pt,prev)+box("Te releva",nt,next)+"</div>"}
+function counts(y,m,team,adjusted=true){let c={M:0,T:0,N:0,D:0,F:0,X:0},days=new Date(y,m+1,0).getDate();for(let i=1;i<=days;i++){let d=new Date(y,m,i);c[adjusted?shiftOf(d,team):baseShift(d,team)]++}return c}
+function renderTabs(){$("tabs").innerHTML=TEAMS.map(t=>'<button class="tab '+(tab===t.id?"on":"")+'" data-tab="'+t.id+'">'+t.id+'</button>').join("")+'<button class="tab '+(tab==="MANT"?"on":"")+'" data-tab="MANT">Mantenimiento</button>';
+ document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{tab=b.dataset.tab;nightShown=false;try{localStorage.setItem("tdcoop_comp_tab",tab)}catch(e){}render()})}
+function currentTeam(){return TEAMS.find(t=>t.id===tab)||TEAMS[3]}
+function renderToday(){let t=currentTeam(),s=shiftOf(today,t),o=data.overrides[t.id][key(today)];
+ if(tab==="MANT"){$("today").innerHTML='<span class="pill">MANTENIMIENTO</span><h2>Hoy · '+fmt(today)+'</h2>'+TEAMS.map(x=>'<div class="row" style="border-top:1px solid var(--line);padding:9px 0"><b class="grow">'+x.id+" · "+esc(x.mant)+'</b><span class="pill" data-s="'+shiftOf(today,x)+'">'+LABEL[shiftOf(today,x)]+"</span></div>").join("");return}
+ $("today").innerHTML='<span class="pill">EQUIPO '+t.id+'</span><p class="muted">Hoy · '+fmt(today)+(o?' · '+esc(o.type)+(o.with?" con "+esc(o.with):""):"")+'</p><div class="big">'+LABEL[s]+'</div><p>'+(s==="N"?"Esta noche toca con el "+t.id+".":s==="M"||s==="T"?"Hoy toca de "+LABEL[s].toLowerCase()+" con el "+t.id+".":FEST[key(today)]?esc(FEST[key(today)])+". No hay turno.":"Hoy se libra.")+"</p>"+relevos(today,t)+"<h3>Equipo "+t.id+"</h3>"+crew(t,false)}
+function renderPlanta(){if(FEST[key(today)]||MARK[key(today)]){$("planta").innerHTML='<div class="card">Hoy no hay turnos en planta.</div>';return}
+ $("planta").innerHTML=["M","T","N"].map(s=>{let t=teamOn(today,s);return t?'<article class="card" data-s="'+s+'"><h3>'+LABEL[s]+" · "+t.id+"</h3>"+crew(t,tab==="MANT")+"</article>":""}).join("")+
+ '<article class="card"><h3>Descansan</h3><p>'+TEAMS.filter(t=>baseShift(today,t)==="D").map(t=>t.id).join(" · ")+"</p></article>"}
+function render14(){let t=currentTeam();$("next14").innerHTML=Array.from({length:14},(_,i)=>{let d=addDays(today,i),s=shiftOf(d,t);return '<button class="nday" data-s="'+s+'" data-date="'+key(d)+'"><div class="small">'+(i?"": "Hoy")+fmtS(d)+'</div><div style="font-size:22px;font-weight:850">'+d.getDate()+'</div><b>'+LABEL[s]+"</b></button>"}).join("");
+ document.querySelectorAll("#next14 [data-date]").forEach(b=>b.onclick=()=>{sel=parseKey(b.dataset.date);viewY=sel.getFullYear();viewM=sel.getMonth();render();$("detail").scrollIntoView({behavior:"smooth"})})}
+function noteTeam(){return tab==="MANT"?"E4":tab}
+function renderCal(){let first=new Date(viewY,viewM,1);$("calTitle").textContent=first.toLocaleDateString("es-ES",{month:"long",year:"numeric"});
+ let lead=(first.getDay()+6)%7,days=new Date(viewY,viewM+1,0).getDate(),t=currentTeam(),html=["L","M","X","J","V","S","D"].map(x=>'<div style="text-align:center" class="muted small"><b>'+x+"</b></div>").join("");
+ for(let i=0;i<lead;i++)html+="<div></div>";
+ for(let day=1;day<=days;day++){let d=new Date(viewY,viewM,day),k=key(d),s=shiftOf(d,t),has=data.notes[noteTeam()][k];
+  html+='<button class="cell '+(k===key(sel)?"sel":"")+(k===key(today)?" hoy":"")+'" data-s="'+s+'" data-date="'+k+'">'+(data.overrides[t.id][k]?'<span class="mark">⇄</span>':"")+(has?'<span class="dot"></span>':"")+'<span class="n">'+day+'</span><span class="s">'+SHORT[s]+"</span></button>"}
+ $("grid").innerHTML=html;document.querySelectorAll("#grid [data-date]").forEach(b=>b.onclick=()=>{sel=parseKey(b.dataset.date);render()})}
+function noteHTML(txt){return esc(txt).split("\n").map(line=>{let l=line.trim();return l&&l===l.toUpperCase()&&l.length>2?"<b>"+esc(line)+"</b>":esc(line)+"<br>"}).join("")}
+function renderDetail(){let t=currentTeam(),k=key(sel),s=shiftOf(sel,t),nt=noteTeam(),note=data.notes[nt][k]||"",o=data.overrides[nt][k];
+ let planta=FEST[k]||MARK[k]?'<p class="muted">Sin turnos en planta.</p>':["M","T","N"].map(sh=>{let x=teamOn(sel,sh);return x?'<div class="card" data-s="'+sh+'"><h3>'+LABEL[sh]+" · "+x.id+"</h3>"+crew(x,tab==="MANT")+"</div>":""}).join("");
+ $("detail").innerHTML='<div class="row"><button class="btn sec" id="prevD">‹ Día</button><h3 class="grow" style="text-align:center">'+fmt(sel)+'</h3><button class="btn sec" id="nextD">Día ›</button></div>'+
+ '<p><span class="pill" data-s="'+s+'">'+t.id+" · "+LABEL[s]+"</span>"+(o?' <span class="pill">⇄ '+esc(o.type)+(o.with?" con "+esc(o.with):"")+"</span>":"")+"</p>"+relevos(sel,t)+'<div class="grid">'+planta+"</div>"+
+ '<h3>Nota de este día · '+nt+'</h3>'+(note?'<div class="note card">'+noteHTML(note)+"</div>":"")+
+ '<textarea id="noteText" placeholder="Escribe aquí lo importante. Cada cosa en una línea distinta.">'+esc(note)+'</textarea><div class="row"><button class="btn" id="saveNote">Guardar nota</button>'+(note?'<button class="btn danger" id="delNote">Borrar nota</button>':"")+"</div>"+
+ (true?'<hr><h3>Cambio de turno de este día</h3><div class="grid"><div><label>Turno real</label><select id="ovShift"><option value="M">Mañana</option><option value="T">Tarde</option><option value="N">Noche</option><option value="D">Libro / descanso</option></select></div><div><label>Con quién</label><input id="ovWith" placeholder="Nombre del compañero" value="'+esc(o&&o.with||"")+'"></div></div><div class="row"><button class="btn" id="saveOv">Guardar cambio</button>'+(o?'<button class="btn danger" id="delOv">Quitar ajuste</button>':"")+"</div>":"");
+ if(o&&$("ovShift"))$("ovShift").value=o.shift||"D";
+ $("prevD").onclick=()=>{sel=addDays(sel,-1);viewY=sel.getFullYear();viewM=sel.getMonth();render()};
+ $("nextD").onclick=()=>{sel=addDays(sel,1);viewY=sel.getFullYear();viewM=sel.getMonth();render()};
+ $("saveNote").onclick=()=>{let v=$("noteText").value.trim();if(v)data.notes[nt][k]=v;else delete data.notes[nt][k];changed()};
+ let dn=$("delNote");if(dn)dn.onclick=()=>{if(confirm("¿Borrar la nota de este día?")){delete data.notes[nt][k];changed()}};
+ let so=$("saveOv");if(so)so.onclick=()=>{data.overrides[nt][k]={type:"cambio",shift:$("ovShift").value,with:$("ovWith").value.trim()};changed()};
+ let dov=$("delOv");if(dov)dov.onclick=()=>{delete data.overrides[nt][k];changed()}}
+function renderHours(){let t=currentTeam(),c=counts(viewY,viewM,t),base=counts(viewY,viewM,t,false),work=c.M+c.T+c.N,baseWork=base.M+base.T+base.N,nightHours=c.N*8,rate=parseFloat(String(nightRate).replace(",",".")),hasRate=Number.isFinite(rate)&&rate>0;
+ let nightAmount=hasRate?(nightHours*rate).toLocaleString("es-ES",{style:"currency",currency:"EUR"}):"";
+ $("hours").innerHTML='<div class="grid"><div class="stat"><div class="num">'+work*8+' h</div><div class="lab">'+work+' turnos en '+new Date(viewY,viewM,1).toLocaleDateString("es-ES",{month:"long"})+(work!==baseWork?" · cuadrante "+baseWork*8+" h":"")+'</div></div>'+
+ '<div class="stat"><div class="num">'+c.M+" · "+c.T+" · "+c.N+'</div><div class="lab">mañanas · tardes · noches</div></div>'+
+ '<div class="stat"><div class="num">'+(c.D+c.F+c.X)+'</div><div class="lab">días sin turno</div></div>'+
+ '<button type="button" class="stat" id="nightCard" aria-expanded="'+nightShown+'"><div class="num">'+(nightShown?(hasRate?nightAmount:"Sin tarifa"):"···")+'</div><div class="lab">Nocturnidad estimada · '+(nightShown?"toca para ocultar":"toca para ver")+'</div></button>'+"</div>"+
+ (nightShown?'<div class="nightbox"><b>Nocturnidad estimada</b><p class="small muted">'+nightHours+' h de noche este mes'+(hasRate?" × "+rate.toLocaleString("es-ES",{minimumFractionDigits:2,maximumFractionDigits:4})+" €/h = <b>"+nightAmount+"</b>.":"")+' Tu tarifa se guarda solo en este móvil.</p>'+
+ (hasRate?"":'<p class="small">Mete tu tarifa de nocturnidad para ver la estimación.</p>')+
+ '<label for="nightRate">Tu tarifa (€/h)</label><input id="nightRate" type="text" inputmode="decimal" autocomplete="off" placeholder="Tu tarifa por hora" value="'+esc(nightRate)+'">'+
+ '<div class="row"><button type="button" class="btn" id="saveNightRate">Guardar tarifa</button>'+(hasRate?'<button type="button" class="btn sec" id="clearNightRate">Borrar tarifa</button>':"")+"</div></div>":"");
+ $("nightCard").onclick=()=>{nightShown=!nightShown;renderHours()};
+ let saveRate=$("saveNightRate");if(saveRate)saveRate.onclick=()=>{let v=$("nightRate").value.trim().replace(",","."),n=parseFloat(v);if(!Number.isFinite(n)||n<=0){alert("Mete una tarifa válida en €/h.");return}nightRate=v;try{localStorage.setItem("tdcoop_comp_night_rate",nightRate)}catch(e){}renderHours()};
+ let clearRate=$("clearNightRate");if(clearRate)clearRate.onclick=()=>{nightRate="";try{localStorage.removeItem("tdcoop_comp_night_rate")}catch(e){}renderHours()};
+ let rows="";for(let i=0;i<12;i++){let d=new Date(2026,8+i,1),cc=counts(d.getFullYear(),d.getMonth(),t),w=cc.M+cc.T+cc.N;
+  rows+="<tr><td>"+d.toLocaleDateString("es-ES",{month:"long",year:"numeric"})+"</td><td>"+cc.M+" · "+cc.T+" · "+cc.N+'</td><td class="right"><b>'+w*8+" h</b></td></tr>"}
+ $("allHours").innerHTML="<table><tr><th>Mes</th><th>M · T · N</th><th class='right'>Horas</th></tr>"+rows+"</table>"}
+function renderOverrides(){let nt=noteTeam(),ks=Object.keys(data.overrides[nt]).sort();$("overrides").innerHTML=ks.length?"<h3>Ajustes guardados</h3>"+ks.map(k=>{let o=data.overrides[nt][k];return '<div class="row" style="border-top:1px solid var(--line);padding:8px 0"><span class="grow"><b>'+fmtS(parseKey(k))+"</b> · "+esc(o.type)+" · "+LABEL[o.shift||"D"]+(o.with?" con "+esc(o.with):"")+'</span><button class="btn sec" data-delov="'+k+'">Quitar</button></div>'}).join(""):'<p class="muted">Sin cambios, vacaciones ni baja marcados.</p>';
+ document.querySelectorAll("[data-delov]").forEach(b=>b.onclick=()=>{delete data.overrides[nt][b.dataset.delov];changed()})}
+function renderMonthNotes(){let nt=noteTeam(),prefix=viewY+"-"+String(viewM+1).padStart(2,"0")+"-",ks=Object.keys(data.notes[nt]).filter(k=>k.startsWith(prefix)).sort();
+ let mes=new Date(viewY,viewM,1).toLocaleDateString("es-ES",{month:"long",year:"numeric"});
+ $("monthNotesTitle").textContent="Notas guardadas · "+nt+" · "+mes;
+ $("monthNotes").innerHTML=ks.length?ks.map((k,i)=>'<div style="'+(i?"border-top:1px solid var(--line);":"")+'padding:10px 0"><div class="row"><b class="grow">'+fmt(parseKey(k))+' · '+nt+'</b><button class="btn sec" data-editnote="'+k+'">Editar abajo</button></div><div class="note">'+noteHTML(data.notes[nt][k])+"</div></div>").join(""):'<p class="muted">Sin notas del '+nt+" en "+mes+". Escríbela abajo: toca el día en el calendario y guárdala en el editor; se verá aquí arriba.</p>";
+ document.querySelectorAll("[data-editnote]").forEach(b=>b.onclick=()=>{sel=parseKey(b.dataset.editnote);viewY=sel.getFullYear();viewM=sel.getMonth();render();$("detail").scrollIntoView({behavior:"smooth"});let ta=$("noteText");if(ta)ta.focus()})}
+function render(){renderTabs();renderToday();renderPlanta();render14();renderCal();renderDetail();renderHours();renderOverrides();renderMonthNotes()}
+$("prevM").onclick=()=>{viewM--;nightShown=false;if(viewM<0){viewM=11;viewY--}render()};
+$("nextM").onclick=()=>{viewM++;nightShown=false;if(viewM>11){viewM=0;viewY++}render()};
+$("todayBtn").onclick=()=>{sel=new Date(today);viewY=today.getFullYear();viewM=today.getMonth();nightShown=false;render()};
+$("saveRange").onclick=()=>{let a=$("rangeFrom").value,b=$("rangeTo").value;if(!a||!b||b<a){alert("Revisa las fechas.");return}
+ for(let d=parseKey(a);key(d)<=b;d=addDays(d,1))data.overrides[noteTeam()][key(d)]={type:$("rangeType").value,shift:"D",with:""};changed()};
+
+render();
+</script></body></html>
