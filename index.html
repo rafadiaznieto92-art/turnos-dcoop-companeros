@@ -221,39 +221,60 @@ textarea{min-height:130px;resize:vertical;line-height:1.5}
 .instructions p{font-size:13px;color:var(--muted);line-height:1.55}
 .statusOk{color:var(--muted);font-weight:600;font-size:13px}
 footer{text-align:center;font-size:14px;font-weight:600;color:var(--muted);margin-top:28px}
+
+/* Apaisado / pantallas anchas: dos columnas */
+.cols{display:block}
+.col{min-width:0}
+@media(min-width:900px){
+  .wrap{max-width:1240px;padding:16px 24px 48px}
+  .cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start}
+  .cols>.col>.notesCard{margin-top:0}
+  .cols h2.sec:first-child,.cols .secHead:first-child{margin-top:0}
+  .todayShift{font-size:54px}
+  .hoursTotal{font-size:64px}
+  .plantaGrid{grid-template-columns:1fr}
+  .teamGrid{grid-template-columns:1fr}
+  .detailPlanta{grid-template-columns:repeat(3,1fr)}
+  .authCard{max-width:640px;margin:0 auto}
+}
+@media(min-width:900px) and (max-height:600px){
+  .wrap{padding-top:10px}
+  .todayCard{padding:16px}
+  .todayShift{font-size:42px}
+  .tabHint{margin:6px 8px 10px}
+}
 </style></head><body><main class="wrap">
 
 <nav class="tabs" id="tabs" aria-label="Equipo"></nav>
 <p class="tabHint" id="tabHint"></p>
 
-<section class="todayCard" id="today"></section>
+<div class="cols"><div class="col"><section class="todayCard" id="today"></section></div><div class="col">
 
 <section class="card notesCard">
   <div class="cardHead">
     <h2 id="notesTitle">📌 Nota del día</h2>
   </div>
   <div id="dayNote"></div>
-</section>
+</section></div></div>
 
 <section class="summary" id="summary"></section>
 
-<section class="card" style="margin-top:16px">
+<div class="cols" style="margin-top:16px"><div class="col"><section class="card">
   <div class="cardHead">
     <h2 style="font-size:24px">Horas del mes</h2>
     <button class="arrowBtn" id="hoursPrev" aria-label="Mes anterior">‹</button>
     <button class="arrowBtn" id="hoursNext" aria-label="Mes siguiente">›</button>
   </div>
   <div id="hours"></div>
-</section>
-
+</section></div><div class="col">
 <h2 class="sec">Hoy en planta <span class="suffix" id="plantaSuffix"></span></h2>
 <section class="plantaGrid" id="planta"></section>
 <p class="descansan" id="descansan"></p>
 
 <h2 class="sec">Próximos 14 días</h2>
-<section class="next14" id="next14"></section>
+<section class="next14" id="next14"></section></div></div>
 
-<div class="secHead">
+<div class="cols"><div class="col"><div class="secHead">
   <h2>Calendario</h2>
   <button class="pillBtn" id="todayBtn">Hoy</button>
   <button class="arrowBtn" id="prevM" aria-label="Mes anterior">‹</button>
@@ -265,8 +286,7 @@ footer{text-align:center;font-size:14px;font-weight:600;color:var(--muted);margi
   <div class="legend" id="legend"></div>
 </section>
 
-<section class="card" id="detail" style="margin-top:16px"></section>
-
+<section class="card" id="detail" style="margin-top:16px"></section></div><div class="col">
 <h2 class="sec">Cambios y vacaciones <span class="suffix" id="rangeSuffix"></span></h2>
 <section class="card" style="padding:16px">
   <div class="rangeBox">
@@ -282,7 +302,7 @@ footer{text-align:center;font-size:14px;font-weight:600;color:var(--muted);margi
 </section>
 
 <h2 class="sec">Todos los equipos</h2>
-<section class="teamGrid" id="allTeams"></section>
+<section class="teamGrid" id="allTeams"></section></div></div>
 
 <section class="card rotation" style="margin-top:16px">
   <h2>Cómo va tu rotación</h2>
